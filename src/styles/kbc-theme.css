@@ -1,0 +1,527 @@
+/* KBC-Style Gaming Theme with Premium Glassmorphism */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Primary Gaming Colors */
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --warning-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  --danger-gradient: linear-gradient(135deg, #ff8a80 0%, #ff5722 100%);
+  
+  /* Glass Colors */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  
+  /* Dark Glass Colors */
+  --dark-glass-bg: rgba(0, 0, 0, 0.2);
+  --dark-glass-border: rgba(255, 255, 255, 0.1);
+  --dark-glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  /* Accent Colors */
+  --accent-gold: #ffd700;
+  --accent-platinum: #e5e4e2;
+  --accent-neon: #00ffff;
+  --accent-purple: #8b5cf6;
+  
+  /* Animation Variables */
+  --bounce-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --smooth-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --elastic-ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Glassmorphism Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  transition: all 0.3s var(--smooth-ease);
+}
+
+.glass-panel-dark {
+  background: var(--dark-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--dark-glass-border);
+  box-shadow: var(--dark-glass-shadow);
+  border-radius: 20px;
+  transition: all 0.4s var(--smooth-ease);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.4);
+}
+
+/* Gaming Button Styles */
+.btn-gaming {
+  position: relative;
+  padding: 16px 32px;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s var(--elastic-ease);
+  background: var(--primary-gradient);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.btn-gaming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-gaming:hover::before {
+  left: 100%;
+}
+
+.btn-gaming:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-gaming:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Premium Card Styles */
+.premium-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--elastic-ease);
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+  box-shadow: 
+    0 0 5px var(--accent-neon),
+    0 0 10px var(--accent-neon),
+    0 0 15px var(--accent-neon),
+    0 0 20px var(--accent-neon);
+  animation: neon-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pulse {
+  from {
+    box-shadow: 
+      0 0 5px var(--accent-neon),
+      0 0 10px var(--accent-neon),
+      0 0 15px var(--accent-neon),
+      0 0 20px var(--accent-neon);
+  }
+  to {
+    box-shadow: 
+      0 0 10px var(--accent-neon),
+      0 0 20px var(--accent-neon),
+      0 0 30px var(--accent-neon),
+      0 0 40px var(--accent-neon);
+  }
+}
+
+/* Progress Bar Gaming Style */
+.progress-gaming {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-gaming-fill {
+  background: var(--success-gradient);
+  height: 100%;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.8s var(--elastic-ease);
+}
+
+.progress-gaming-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent);
+  animation: progress-shine 2s ease-in-out infinite;
+}
+
+@keyframes progress-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Option Card Gaming Style */
+.option-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: default;
+  transition: all 0.3s var(--elastic-ease);
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.option-card:hover::before {
+  opacity: 1;
+}
+
+.option-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(102, 126, 234, 0.4);
+  box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+}
+
+.option-card.selected {
+  background: linear-gradient(145deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.option-card.selected::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+  animation: selected-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes selected-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* Drag and Drop Styles */
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  position: relative;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  transition: all 0.2s ease;
+}
+
+.drag-handle:hover {
+  border-color: rgba(102, 126, 234, 0.6);
+  background: rgba(102, 126, 234, 0.2) !important;
+  transform: scale(1.05);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.drag-handle:focus {
+  outline: 2px solid rgba(102, 126, 234, 0.8);
+  outline-offset: 2px;
+}
+
+/* Priority Button Styles */
+.priority-button {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.priority-button:hover {
+  transform: scale(1.1);
+}
+
+.priority-button:active {
+  transform: scale(0.95);
+}
+
+.priority-button:disabled {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.option-card.dragging {
+  opacity: 0.6;
+  transform: scale(0.95) rotate(2deg);
+  z-index: 1000;
+  box-shadow: 0 25px 50px rgba(102, 126, 234, 0.4);
+}
+
+.sortable-container {
+  touch-action: none;
+}
+
+.drag-overlay {
+  transform: rotate(-5deg) scale(1.1);
+  z-index: 1000;
+}
+
+/* Timer Gaming Style */
+.timer-gaming {
+  background: var(--danger-gradient);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 8px 25px rgba(255, 87, 108, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-gaming.warning {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { 
+    box-shadow: 0 8px 25px rgba(255, 87, 108, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 8px 35px rgba(255, 87, 108, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+/* Floating Animation */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Slide-in Animations */
+.slide-in-right {
+  animation: slideInRight 0.6s var(--elastic-ease);
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s var(--elastic-ease);
+}
+
+.slide-in-up {
+  animation: slideInUp 0.6s var(--elastic-ease);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Score Animation */
+.score-display {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  font-size: 4rem;
+  text-align: center;
+  animation: score-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes score-glow {
+  from {
+    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(118, 75, 162, 0.8));
+  }
+}
+
+/* Constraint Panel */
+.constraint-panel {
+  background: linear-gradient(145deg, rgba(255, 138, 128, 0.1), rgba(255, 87, 34, 0.1));
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 87, 34, 0.2);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.constraint-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--danger-gradient);
+  opacity: 0.7;
+}
+
+/* Statistics Card */
+.stat-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s var(--elastic-ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px) rotateY(5deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .premium-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .option-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  
+  .btn-gaming {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  
+  .score-display {
+    font-size: 3rem;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-gradient);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-gradient);
+}

@@ -3,7 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { DecisionScreen } from './DecisionScreen';
+import { DecisionScreenClean } from './DecisionScreenClean';
 import { SimulationComplete } from './SimulationComplete';
+import { SimulationCompleteClean } from './SimulationCompleteClean';
 import { decisionsData } from '../data/decisions';
 import { SimulationSession, Decision } from '../types';
 
@@ -16,6 +18,7 @@ export const SimulationGame: React.FC = () => {
   const [decisions, setDecisions] = useState<Decision[]>([]);
   const [currentDecision, setCurrentDecision] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
+  const [useGamingTheme, setUseGamingTheme] = useState(true); // Default to gaming theme
 
   useEffect(() => {
     if (!sessionId || !user) return;
@@ -107,46 +110,68 @@ export const SimulationGame: React.FC = () => {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading simulation...</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+        <div className="premium-card text-center">
+          <div className="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+          <p className="text-white text-xl">Initializing mission parameters...</p>
+          <p className="text-white/60 mt-2">Preparing strategic simulation environment</p>
         </div>
       </div>
     );
   }
 
   if (isComplete) {
-    return (
-      <SimulationComplete
-        session={session}
-        decisions={decisions}
-        onBackToDashboard={handleBackToDashboard}
-      />
-    );
+    // Use the clean/gaming theme for completion screen
+    if (useGamingTheme) {
+      return (
+        <SimulationCompleteClean
+          session={session}
+          decisions={decisions}
+          onBackToDashboard={handleBackToDashboard}
+        />
+      );
+    } else {
+      return (
+        <SimulationComplete
+          session={session}
+          decisions={decisions}
+          onBackToDashboard={handleBackToDashboard}
+        />
+      );
+    }
   }
 
   const decisionData = decisionsData[currentDecision - 1];
   if (!decisionData) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-gray-600">Decision not found</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+        <div className="premium-card text-center">
+          <p className="text-white mb-4">Decision not found</p>
           <button 
             onClick={handleBackToDashboard}
-            className="mt-4 bg-orange-600 text-white px-4 py-2 rounded-lg"
+            className="btn-gaming"
           >
-            Back to Dashboard
+            Back to Command Center
           </button>
         </div>
       </div>
     );
   }
 
-  return (
-    <DecisionScreen
-      decision={decisionData}
-      onDecisionMade={handleDecisionMade}
-    />
-  );
+  // Use the clean/gaming theme for decision screen
+  if (useGamingTheme) {
+    return (
+      <DecisionScreenClean
+        decision={decisionData}
+        onDecisionMade={handleDecisionMade}
+      />
+    );
+  } else {
+    return (
+      <DecisionScreen
+        decision={decisionData}
+        onDecisionMade={handleDecisionMade}
+      />
+    );
+  }
 };

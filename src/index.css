@@ -1,3 +1,6 @@
+/* Import KBC Gaming Theme */
+@import './styles/kbc-theme.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -101,5 +104,6 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   }
 }

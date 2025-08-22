@@ -53,6 +53,16 @@ export interface AdminAnalytics {
   averageScore: number;
 }
 
+export interface ScoreStatistics {
+  yourScore: number;
+  yourPercentile: number;
+  medianScore: number;
+  highestScore: number;
+  lowestScore: number;
+  instructorScore: number;
+  totalScore: number;
+}
+
 export interface Quiz {
   id: string;
   title: string;

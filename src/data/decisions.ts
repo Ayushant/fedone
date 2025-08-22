@@ -1,6 +1,82 @@
 
 import { DecisionData } from '../types';
 
+export const constraints = [
+  "Each Salesman can cover maximum of 8-10 outlets per day considering the distances",
+  "These outlets prefer visit of salesman twice every week.",
+  "Your manpower budget for the salesman over the year should moderate at 6-7% of the annual sales.",
+  "You cannot fire any Salesman within 6 months of their joining",
+  "Salesman has local cluster knowledge but not the overall city knowledge",
+  "The potential for sales for each of these 1500 outlets varies between 6000 per month to 60000 per month",
+  "You cannot hire anyone at more than 20% higher than the median salary of the group",
+  "The salary of best salesman in Cadbury's is very high can be given to only 20% of your manpower.",
+  "You cannot hire the salesman on Mars payroll and they have to be on 3rd party payroll.",
+  "Mars is uncompromising on quality principle which is hard to explain and execute from salesman on the ground.",
+  "The performance of the cohort (freshers) (experienced) (moderate experience) will follow a bell curve (20-60-20)"
+];
+
+export const decisionSpecificConstraints: { [key: number]: string[] } = {
+  2: [
+    "The distributor must align with maintaining the quality of chocolates till the retail point which is sacrosanct & non-negotiable",
+    "All distributors need to build storage & supply infrastructure of wooden enclosures, 24 running air conditioners, deep freezers, chill pads and shipper boxes all amounting to upfront investment of 2 Lacs in the infrastructure.",
+    "The distributor margin will be 10% along with seasonal primary schemes and competitions",
+    "The distributor will need a warehouse space of minimum 500 sq ft to deliver a business of 5 Lacs per month",
+    "The distributor will need a four-wheeler supply van to accommodate the shipper boxes",
+    "The distributor will need to keep at least 15 days of stock spread across various brands and maintain required market standard credit to retailers which could be in the ball park range of 15 days. Area Manager's call will be final on all of these parameters.",
+    "The distributor will only service the assigned outlets in the geography decided by the Area Manager",
+    "The distributor will need to ensure fill rates of minimum 90% for the orders received from the market and deliver the orders within 24 hours from receipt of order.",
+    "Distributor will need to pass the secondary schemes & displays schemes decided by the company in the market and claim back the amount from the company in +1 month maximum from the month of disbursing them to the market.",
+    "You cannot fire any distributor within 3 months on performance related issues."
+  ],
+  3: [
+    "The territory is seeing a heavy infringement of chocolates of same brands in some SKU's from the grey channel as illegal import from Dubai.",
+    "The schemes available for the salesman make the products expensive for the outlets compared to the illegal imports.",
+    "Most outlets are reluctant to keep new brands for fear of low offtake and higher damages.",
+    "Distributor does not want to give more than 15 days credit in the market.",
+    "Outlet owners seek indefinite credit period and want to pay only after they have sold off the chocolates",
+    "Some Outlet owners give orders to the salesman but refuse to pay at the time of delivery and thus return the order.",
+    "Distributor is not ready to supply stocks until the load for the vehicle is minimum 40000 value of orders which means around 25 outlet orders per day.",
+    "Your Salesman believe that this is an impossible task and cannot be achieved."
+  ],
+  4: [
+    "Availability of Chillers in the warehouse is limited.",
+    "Deployment of Chiller in any outlet needs to deliver a ROI of 10,000 sales per month.",
+    "Damages received from the market is capped at 10% higher than Winter months by the Commercial Team,",
+    "Overall category sales of chocolates dip by 10-15% in the summer months.",
+    "Cadbury's does not shrink any distribution in summers.",
+    "Distributor financials are not in the condition to put additional investment in form of credit in the market."
+  ],
+  5: [
+    "'Galaxy Shubh Avsar' packs are late to the market which is now flooded with competition stock.",
+    "At this time of the year, Retailer is interested in velocity of product due to short window.",
+    "Retailers/Wholesalers return the unsold Gift Packs back to the company which results in a write off.",
+    "Mars Inc has specified that the returns have to be lower than 5%",
+    "This year Diwali is slower in offtakes ( 10%) comparison to last year for all brands."
+  ],
+  6: [
+    "'Metro & Walmart can’t be stopped as they had bought inventory on an outright basis.",
+    "You cannot match the prices that both these formats are giving in the market to lure retailers and wholesalers.",
+    "Retailers/Wholesalers return the unsold Gift Packs back to the company which results in a write off.",
+    "The distributor will not share anything from his margin as his ROI is already low",
+    "You cannot afford to wait for the stocks from both these stores to keep penetrating and disturbing your entire market. You need to take action.",
+    "Competition is not facing this challenge as their market operating prices are mostly not disturbed"
+  ],
+  7: [
+    "Distributor has refused to extend any more credit.",
+    "Convenios are unable to pay as their cash flow situation is tight therefore they are prioritizing payments to market leaders.",
+    "Mars cannot bypass 'Sunshine' and supply stocks through another distributor.",
+    "Mars gives an average of 5000 per Convenio as visibility charge for the end caps which are now filled with competition products.",
+    "You can't afford to lose sales any more by waiting for the payments."
+  ],
+  8: [
+    "Returns from the Retailers cannot be refused.",
+    "Distributors working capital is super stretched and needs to be released.",
+    "Top Talent Attrition is spiraling with rumors circulating.",
+    "Frontend Salesman are lacking the confidence in the product to sell",
+    "Competition is seizing the opportunity to poach talent and distributors"
+  ]
+};
+
 export const decisionsData: DecisionData[] = [
   {
     number: 1,

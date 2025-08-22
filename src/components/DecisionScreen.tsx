@@ -1,9 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Timer } from './Timer';
-import { ChevronRight, Award, Calendar, GripVertical, Move } from 'lucide-react';
+import { ChevronRight, Award, Calendar, GripVertical, Move, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { DecisionData } from '../types';
+import { constraints, decisionSpecificConstraints } from '../data/decisions';
 import {
   DndContext,
   closestCenter,
@@ -162,6 +163,8 @@ export const DecisionScreen: React.FC<DecisionScreenProps> = ({
   const [isTimerActive, setIsTimerActive] = useState(true);
   const [options, setOptions] = useState(decision.options);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [showConstraints, setShowConstraints] = useState(true);
+  const [showStrategicOptions, setShowStrategicOptions] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -176,7 +179,12 @@ export const DecisionScreen: React.FC<DecisionScreenProps> = ({
 
   useEffect(() => {
     setOptions(decision.options);
-  }, [decision.options]);
+    // Reset view state when decision changes
+    setShowStrategicOptions(false);
+    setShowConstraints(true);
+    setSelectedOption('');
+    setRationale('');
+  }, [decision.options, decision.number]);
 
   const handleDragStart = (event: DragStartEvent) => {
     setActiveId(event.active.id as string);
@@ -235,6 +243,13 @@ export const DecisionScreen: React.FC<DecisionScreenProps> = ({
     }
   };
 
+  const handleStrategicDecisionClick = () => {
+    setShowStrategicOptions(!showStrategicOptions);
+    if (!showStrategicOptions) {
+      setShowConstraints(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 p-6">
       <motion.div
@@ -281,112 +296,275 @@ export const DecisionScreen: React.FC<DecisionScreenProps> = ({
             </div>
           </div>
 
-          {/* Decision Content */}
-          <div className="mb-8">
-            <h2 className="text-xl font-semibold mb-4 text-gray-700">
-              {decision.title}
-            </h2>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              {decision.description}
-            </p>
-          </div>
+          {/* Strategic Business Decision */}
+          {!showStrategicOptions && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="mb-6 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6"
+            >
+              <div 
+                className="flex items-center justify-between cursor-pointer group"
+                onClick={handleStrategicDecisionClick}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <Award className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-blue-800 group-hover:text-blue-900 transition-colors">
+                      Strategic Business Decision
+                    </h3>
+                    <p className="text-sm text-blue-600">
+                      Click to view strategic options
+                    </p>
+                  </div>
+                </div>
+                <motion.div
+                  animate={{ rotate: showStrategicOptions ? 90 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronRight className="w-6 h-6 text-blue-600 group-hover:text-blue-800" />
+                </motion.div>
+              </div>
+              
+              {/* Decision Content - Always Visible */}
+              <div className="mt-4 pt-4 border-t border-blue-200">
+                <h2 className="text-xl font-semibold mb-4 text-gray-700">
+                  {decision.title || "Strategic Business Decision"}
+                </h2>
+                <p className="text-gray-600 leading-relaxed text-lg">
+                  {decision.description}
+                </p>
+              </div>
+            </motion.div>
+          )}
 
-          {/* Options */}
-          <div className="mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Move className={`w-5 h-5 transition-colors duration-200 ${
-                activeId ? 'text-orange-600' : 'text-gray-500'
-              }`} />
-              <p className={`text-sm transition-colors duration-200 ${
-                activeId ? 'text-orange-700 font-medium' : 'text-gray-600'
-              }`}>
-                {activeId 
-                  ? 'Drop to reorder your preferences' 
-                  : 'Drag and drop to arrange options by your preference (most preferred at top)'
-                }
-              </p>
+          {/* Mission Constraints & Intel - Always Visible */}
+          {!showStrategicOptions && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="mb-8 bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl p-6"
+            >
+            <div 
+              className="flex items-center justify-between cursor-pointer"
+              onClick={() => setShowConstraints(!showConstraints)}
+            >
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="w-6 h-6 text-red-600" />
+                <h3 className="text-lg font-semibold text-red-800">
+                  Mission Constraints & Intel
+                </h3>
+                <span className="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded-full">
+                  {decisionSpecificConstraints[decision.number] ? decisionSpecificConstraints[decision.number].length : constraints.length} rules
+                </span>
+              </div>
+              {showConstraints ? (
+                <ChevronUp className="w-5 h-5 text-red-600" />
+              ) : (
+                <ChevronDown className="w-5 h-5 text-red-600" />
+              )}
             </div>
             
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragStart={handleDragStart}
-              onDragEnd={handleDragEnd}
-            >
-              <SortableContext
-                items={options.map(option => option.id)}
-                strategy={verticalListSortingStrategy}
-              >
-                <div className={`grid gap-4 transition-all duration-200 ${
-                  activeId ? 'bg-orange-25 p-4 rounded-lg border-2 border-dashed border-orange-300' : ''
-                }`}>
-                  {options.map((option, index) => (
-                    <SortableOption
-                      key={option.id}
-                      option={option}
-                      selectedOption={selectedOption}
-                      onSelectOption={setSelectedOption}
-                      index={index}
-                    />
-                  ))}
-                </div>
-              </SortableContext>
-              
-              <DragOverlay dropAnimation={dropAnimation}>
-                {activeId ? (
-                  <DragOverlayOption
-                    option={options.find(option => option.id === activeId)}
-                    selectedOption={selectedOption}
-                  />
-                ) : null}
-              </DragOverlay>
-            </DndContext>
-          </div>
-
-          {/* Preference Summary */}
-          <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <h3 className="text-sm font-medium text-blue-800 mb-2">Your Current Preference Order:</h3>
-            <div className="flex flex-wrap gap-2">
-              {options.map((option, index) => (
-                <div
-                  key={option.id}
-                  className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs"
+            <AnimatePresence>
+              {showConstraints && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-4 overflow-hidden"
                 >
-                  <span className="font-medium">{index + 1}.</span>
-                  <span>{option.text}</span>
+                <p className="text-sm text-red-700 mb-4 font-medium">
+                  Consider these critical constraints when making your decision:
+                </p>
+                
+                {/* General Constraints - only show if no decision-specific constraints */}
+                {!decisionSpecificConstraints[decision.number] && (
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-red-800 mb-3 flex items-center gap-2">
+                      <span className="bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">G</span>
+                      General Constraints
+                    </h4>
+                    <div className="grid gap-3">
+                      {constraints.map((constraint, index) => (
+                        <motion.div
+                          key={`general-${index}`}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                          className="flex items-start gap-3 p-3 bg-white rounded-lg border border-red-100"
+                        >
+                          <div className="bg-red-100 text-red-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mt-0.5 flex-shrink-0">
+                            {index + 1}
+                          </div>
+                          <p className="text-sm text-gray-700 leading-relaxed">
+                            {constraint}
+                          </p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Decision-Specific Constraints */}
+                {decisionSpecificConstraints[decision.number] && (
+                  <div>
+                    <h4 className="text-sm font-semibold text-orange-800 mb-3 flex items-center gap-2">
+                      <span className="bg-orange-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">{decision.number}</span>
+                      Decision {decision.number} Specific Constraints
+                    </h4>
+                    <div className="grid gap-3">
+                      {decisionSpecificConstraints[decision.number].map((constraint, index) => (
+                        <motion.div
+                          key={`specific-${index}`}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                          className="flex items-start gap-3 p-3 bg-orange-25 rounded-lg border border-orange-200"
+                        >
+                          <div className="bg-orange-100 text-orange-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mt-0.5 flex-shrink-0">
+                            {index + 1}
+                          </div>
+                          <p className="text-sm text-gray-700 leading-relaxed">
+                            {constraint}
+                          </p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+          )}
+
+          {/* Strategic Options - Show as full screen when Strategic Business Decision is clicked */}
+          <AnimatePresence>
+            {showStrategicOptions && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="mb-6"
+              >
+                {/* Back Button */}
+                <div className="mb-4">
+                  <button
+                    onClick={handleStrategicDecisionClick}
+                    className="flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4 rotate-180" />
+                    Back to Strategic Business Decision
+                  </button>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Rationale */}
-          <div className="mb-8">
-            <label className="block text-sm font-medium text-gray-700 mb-3">
-              Decision Rationale (Optional)
-            </label>
-            <textarea
-              value={rationale}
-              onChange={(e) => setRationale(e.target.value.slice(0, 500))}
-              placeholder="Explain your strategic thinking, why you arranged the options in this order, and rationale for your final decision..."
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
-              rows={4}
-            />
-            <div className="text-xs text-gray-500 mt-2">
-              {rationale.length}/500 characters
-            </div>
-          </div>
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 rounded-xl p-8 shadow-lg">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center">
+                      <Award className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-green-800">
+                        Strategic Options
+                      </h3>
+                      <p className="text-green-600">
+                        {activeId 
+                          ? 'Drop to reorder your preferences' 
+                          : 'Drag and drop to arrange options by your preference (most preferred at top)'
+                        }
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <DndContext
+                    sensors={sensors}
+                    collisionDetection={closestCenter}
+                    onDragStart={handleDragStart}
+                    onDragEnd={handleDragEnd}
+                  >
+                    <SortableContext
+                      items={options.map(option => option.id)}
+                      strategy={verticalListSortingStrategy}
+                    >
+                      <div className={`grid gap-4 transition-all duration-200 ${
+                        activeId ? 'bg-orange-25 p-4 rounded-lg border-2 border-dashed border-orange-300' : ''
+                      }`}>
+                        {options.map((option, index) => (
+                          <SortableOption
+                            key={option.id}
+                            option={option}
+                            selectedOption={selectedOption}
+                            onSelectOption={setSelectedOption}
+                            index={index}
+                          />
+                        ))}
+                      </div>
+                    </SortableContext>
+                    
+                    <DragOverlay dropAnimation={dropAnimation}>
+                      {activeId ? (
+                        <DragOverlayOption
+                          option={options.find(option => option.id === activeId)}
+                          selectedOption={selectedOption}
+                        />
+                      ) : null}
+                    </DragOverlay>
+                  </DndContext>
 
-          {/* Submit Button */}
-          <motion.button
-            onClick={handleSubmit}
-            disabled={!selectedOption}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="w-full bg-orange-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 text-lg"
-          >
-            Submit Decision
-            <ChevronRight className="w-6 h-6" />
-          </motion.button>
+                  {/* Preference Summary */}
+                  <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 className="text-sm font-medium text-blue-800 mb-2">Your Current Preference Order:</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {options.map((option, index) => (
+                        <div
+                          key={option.id}
+                          className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs"
+                        >
+                          <span className="font-medium">{index + 1}.</span>
+                          <span>{option.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Rationale */}
+                  <div className="mt-6">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">
+                      Decision Rationale (Optional)
+                    </label>
+                    <textarea
+                      value={rationale}
+                      onChange={(e) => setRationale(e.target.value.slice(0, 500))}
+                      placeholder="Explain your strategic thinking, why you arranged the options in this order, and rationale for your final decision..."
+                      className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+                      rows={4}
+                    />
+                    <div className="text-xs text-gray-500 mt-2">
+                      {rationale.length}/500 characters
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <motion.button
+                    onClick={handleSubmit}
+                    disabled={!selectedOption}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full bg-orange-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 text-lg mt-6"
+                  >
+                    Submit Decision
+                    <ChevronRight className="w-5 h-5" />
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </motion.div>
     </div>
