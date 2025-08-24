@@ -91,3 +91,25 @@ export interface License {
   expires_at: string;
   is_active: boolean;
 }
+
+export interface StudentScore {
+  id: string;
+  student_id: string;
+  student_name: string;
+  student_email: string;
+  total_score: number;
+  instructor_score: number;
+  created_at: string;
+  status: 'completed' | 'in-progress' | 'not-started';
+}
+
+export interface StudentResponse {
+  id: string;
+  student_id: string;
+  student_name: string;
+  question_id: number;
+  question_text: string;
+  selected_option: string;
+  option_letter: string;
+  created_at: string;
+}
