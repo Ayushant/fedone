@@ -44,7 +44,7 @@ export const GlobalHeader: React.FC = () => {
               onClick={() => navigate("/")}
               className="text-lg sm:text-xl font-semibold text-gray-900 hover:text-orange-600 transition-colors"
             >
-              atkind
+              xaction.in
             </button>
           </div>
 
@@ -69,7 +69,7 @@ export const GlobalHeader: React.FC = () => {
               className="px-2 sm:px-4 md:px-6 py-1.5 sm:py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors duration-200 flex items-center gap-1 sm:gap-2 text-xs sm:text-sm md:text-base"
             >
               <Play className="w-3 h-3 sm:w-4 sm:h-4" />
-              <span className="hidden sm:inline">Sim</span>
+              <span className="hidden sm:inline">Simulation</span>
             </button>
             <button
               onClick={() => handleNavigation("contact")}
