@@ -513,7 +513,7 @@ export const SuperAdminDashboard: React.FC = () => {
               <div>
                 <h1 className="text-xl font-bold text-gray-900">Super Admin</h1>
                 <p className="text-sm text-gray-600">
-                  Mars Inc. System Control
+                  Area Manager Simulation System Control
                 </p>
               </div>
             </div>

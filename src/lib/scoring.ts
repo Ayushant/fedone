@@ -17,7 +17,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "1",
     user_id: "user1",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -28,7 +28,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "2",
     user_id: "user2",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -39,7 +39,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "3",
     user_id: "user3",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -50,7 +50,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "4",
     user_id: "user4",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -61,7 +61,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "5",
     user_id: "user5",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -72,7 +72,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "6",
     user_id: "user6",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -83,7 +83,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "7",
     user_id: "user7",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -94,7 +94,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "8",
     user_id: "user8",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -105,7 +105,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "9",
     user_id: "user9",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,
@@ -116,7 +116,7 @@ const mockCompletedSessions: SimulationSession[] = [
   {
     id: "10",
     user_id: "user10",
-    session_name: "Mars Inc. Simulation",
+    session_name: "Area Manager Simulation",
     start_time: new Date().toISOString(),
     end_time: new Date().toISOString(),
     current_decision: 8,

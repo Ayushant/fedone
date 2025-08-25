@@ -210,7 +210,7 @@ export const SimulationCompleteClean: React.FC<SimulationCompleteProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
           >
-            Congratulations on completing the Mars Inc. Area Manager Strategic Simulation
+            Congratulations on completing the Area Manager Strategic Simulation
           </motion.p>
         </motion.div>
 

@@ -1,6 +1,11 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext";
+import { GlobalHeader } from "./components/GlobalHeader";
+import { GlobalFooter } from "./components/GlobalFooter";
+import { LandingPage } from "./components/LandingPage";
+import { AboutUsPage } from "./components/AboutUsPage";
+import { ContactUsPage } from "./components/ContactUsPage";
 import { LoginScreen } from "./components/LoginScreen";
 import { StudentDashboard } from "./components/StudentDashboard";
 import { AdminDashboard } from "./components/AdminDashboard";
@@ -13,8 +18,12 @@ function App() {
     <AuthProvider>
       <Router>
         <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100">
+          <GlobalHeader />
           <Routes>
-            <Route path="/" element={<LoginScreen />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<AboutUsPage />} />
+            <Route path="/contact" element={<ContactUsPage />} />
+            <Route path="/login" element={<LoginScreen />} />
             <Route
               path="/student"
               element={
@@ -48,6 +57,7 @@ function App() {
               }
             />
           </Routes>
+          <GlobalFooter />
         </div>
       </Router>
     </AuthProvider>

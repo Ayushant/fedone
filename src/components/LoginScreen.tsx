@@ -2,6 +2,13 @@ import React, { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Building2, Users, LogIn, GraduationCap } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 export const LoginScreen: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -66,7 +73,7 @@ export const LoginScreen: React.FC = () => {
           <div className="bg-orange-600 w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4">
             <Building2 className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Mars Inc.</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Area Manager Simulation</h1>
           <p className="text-gray-600">Area Manager Simulation</p>
         </div>
 
@@ -83,44 +90,36 @@ export const LoginScreen: React.FC = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Login as
             </label>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, role: "student" })}
-                className={`p-3 rounded-lg border-2 transition-colors ${
-                  formData.role === "student"
-                    ? "border-orange-600 bg-orange-50 text-orange-700"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <Users className="w-4 h-4 mx-auto mb-1" />
-                <div className="text-xs font-medium">Student</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, role: "admin" })}
-                className={`p-3 rounded-lg border-2 transition-colors ${
-                  formData.role === "admin"
-                    ? "border-orange-600 bg-orange-50 text-orange-700"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <Building2 className="w-4 h-4 mx-auto mb-1" />
-                <div className="text-xs font-medium">Admin</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, role: "university" })}
-                className={`p-3 rounded-lg border-2 transition-colors ${
-                  formData.role === "university"
-                    ? "border-orange-600 bg-orange-50 text-orange-700"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <GraduationCap className="w-4 h-4 mx-auto mb-1" />
-                <div className="text-xs font-medium">University</div>
-              </button>
-            </div>
+            <Select
+              value={formData.role}
+              onValueChange={(value: "student" | "admin" | "university") =>
+                setFormData({ ...formData, role: value })
+              }
+            >
+              <SelectTrigger className="w-full h-12 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                <SelectValue placeholder="Select your role" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="student">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4" />
+                    <span>Student</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="admin">
+                  <div className="flex items-center gap-2">
+                    <Building2 className="w-4 h-4" />
+                    <span>Admin</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="university">
+                  <div className="flex items-center gap-2">
+                    <GraduationCap className="w-4 h-4" />
+                    <span>Super Admin</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Email */}

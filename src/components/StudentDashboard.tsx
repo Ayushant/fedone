@@ -60,7 +60,7 @@ export const StudentDashboard: React.FC = () => {
     const newSession: SimulationSession = {
       id: Math.random().toString(36).substr(2, 9),
       user_id: user!.id,
-      session_name: 'Mars Inc. Simulation',
+      session_name: 'Area Manager Simulation',
       start_time: new Date().toISOString(),
       current_decision: 1,
       is_completed: false,
@@ -92,7 +92,7 @@ export const StudentDashboard: React.FC = () => {
                 <Building2 className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Mars Inc. Simulation</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Area Manager Simulation</h1>
                 <p className="text-gray-600">Area Manager Training Program</p>
               </div>
             </div>
@@ -121,11 +121,11 @@ export const StudentDashboard: React.FC = () => {
                 <Play className="w-10 h-10 text-orange-600" />
               </div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Welcome to Mars Inc.!
+                Welcome to the Chocolate Company!
               </h2>
               <div className="space-y-4 text-gray-600 mb-8 max-w-3xl mx-auto">
                 <p className="text-lg">
-                  You have joined as the Area Manager of a Chocolate company called Mars Inc. Mars is famous for making world's best chocolate brands like Snickers, Galaxy, Mars, M&Ms, Bounty, and Twix.
+                  You have joined as the Area Manager of a Chocolate company. The company is famous for making world's best chocolate brands like Snickers, Galaxy, Mars, M&Ms, Bounty, and Twix.
                 </p>
                 
                 <p>
@@ -133,7 +133,7 @@ export const StudentDashboard: React.FC = () => {
                 </p>
                 
                 <p>
-                  However, Mars Inc. now feels that the time has arrived and therefore is building a team to carry out sales & distribution while the chocolates would get imported from across their factories in different parts of the world.
+                  However, the company now feels that the time has arrived and therefore is building a team to carry out sales & distribution while the chocolates would get imported from across their factories in different parts of the world.
                 </p>
                 
                 <p className="font-medium">

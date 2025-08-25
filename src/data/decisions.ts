@@ -50,7 +50,7 @@ export const decisionSpecificConstraints: { [key: number]: string[] } = {
     "'Galaxy Shubh Avsar' packs are late to the market which is now flooded with competition stock.",
     "At this time of the year, Retailer is interested in velocity of product due to short window.",
     "Retailers/Wholesalers return the unsold Gift Packs back to the company which results in a write off.",
-    "Mars Inc has specified that the returns have to be lower than 5%",
+    "The company has specified that the returns have to be lower than 5%",
     "This year Diwali is slower in offtakes ( 10%) comparison to last year for all brands."
   ],
   6: [
@@ -289,7 +289,7 @@ export const decisionsData: DecisionData[] = [
   {
     number: 5,
     title: "",
-    description: "It is Diwali time and Mars Inc has launched its first ever Gift Pack ‘ Galaxy Shubh Avsar’ to compete with Cadbury’s Celebrations & Ferrero Rocher. The overall contribution of Gift Packs to the total chocolate sales during this time of the year is 20%. Cadbury is the market leader with 75% of this contribution and rest is shared between Ferrero, Nestle & Amul. The mandate for you is to become a clear No.2 in the Gift Pack segment. The Gift Pack is available in 250 gm & 500 gm configuration priced at 350 & 700 rupees. The pricing is 25% more premium to Cadbury’s celebrations. The average secondary scheme run by competition on Gift Packs is 12% over and above the Retailer Margin. You have been given a budget of 15% plus 5% on visibility gaining initiatives.",
+    description: "It is Diwali time and the company has launched its first ever Gift Pack ‘ Galaxy Shubh Avsar’ to compete with Cadbury’s Celebrations & Ferrero Rocher. The overall contribution of Gift Packs to the total chocolate sales during this time of the year is 20%. Cadbury is the market leader with 75% of this contribution and rest is shared between Ferrero, Nestle & Amul. The mandate for you is to become a clear No.2 in the Gift Pack segment. The Gift Pack is available in 250 gm & 500 gm configuration priced at 350 & 700 rupees. The pricing is 25% more premium to Cadbury’s celebrations. The average secondary scheme run by competition on Gift Packs is 12% over and above the Retailer Margin. You have been given a budget of 15% plus 5% on visibility gaining initiatives.",
     timeLimit: 1800, // 30 minutes
     day: 5,
     options: [
@@ -326,7 +326,7 @@ export const decisionsData: DecisionData[] = [
   {
     number: 6,
     title: "",
-    description: "Metro Cash & Carry & Walmart  Cash & Carry had taken a lot inventory on outright( non returnable) sales basis at very high discounts from Mars Inc for Diwali & the winter season. Both of their sales has dropped and they are saddled with a lot of unsold stock. The Store Directors of both have decided to liquidate inventory in the open market at higher discounts thus disturbing the existing General Trade. You have been receiving complaints from existing wholesalers & large retailers of the market imbalance created by undercutting from the two formats. You have to restore the faith & trust of retailers and hold on to the sales as the distributor is also fuming and your targets for the quarter are not getting met. You have budget of 5% which you can utilize to build BTL visibility in the market.",
+    description: "Metro Cash & Carry & Walmart  Cash & Carry had taken a lot inventory on outright( non returnable) sales basis at very high discounts from the company for Diwali & the winter season. Both of their sales has dropped and they are saddled with a lot of unsold stock. The Store Directors of both have decided to liquidate inventory in the open market at higher discounts thus disturbing the existing General Trade. You have been receiving complaints from existing wholesalers & large retailers of the market imbalance created by undercutting from the two formats. You have to restore the faith & trust of retailers and hold on to the sales as the distributor is also fuming and your targets for the quarter are not getting met. You have budget of 5% which you can utilize to build BTL visibility in the market.",
     timeLimit: 1800, // 30 minutes
     day: 6,
     options: [
@@ -363,7 +363,7 @@ export const decisionsData: DecisionData[] = [
   {
     number: 7,
     title: "",
-    description: "Sunshine Pvt Ltd is the biggest distributor for Mars Inc in Delhi NCR. Lately he has stopped supplies to Convenios (Supermarkets located at Petrol bunks) because of the payment delays from them. The outstanding has reached 60 days. However the Convenio channel contributes to 30% of the total sales of Delhi NCR. The outlets have run out of stock. You are losing tertiary resulting in market share erosion which is defeating the purpose of advertising running on television. While consumers are asking for Mars Chocolates but buying Cadbury’s due to unavailability. This situation is helping the competition. The Regional Manager has called you to discuss the situation and is asking for possible solutions.",
+    description: "Sunshine Pvt Ltd is the biggest distributor for the company in Delhi NCR. Lately he has stopped supplies to Convenios (Supermarkets located at Petrol bunks) because of the payment delays from them. The outstanding has reached 60 days. However the Convenio channel contributes to 30% of the total sales of Delhi NCR. The outlets have run out of stock. You are losing tertiary resulting in market share erosion which is defeating the purpose of advertising running on television. While consumers are asking for Mars Chocolates but buying Cadbury’s due to unavailability. This situation is helping the competition. The Regional Manager has called you to discuss the situation and is asking for possible solutions.",
     timeLimit: 1800, // 30 minutes
     day: 7,
     options: [
@@ -400,7 +400,7 @@ export const decisionsData: DecisionData[] = [
   {
     number: 8,
     title: "",
-    description: "Mars Inc has had a bad quarter. The gift pack ‘Galaxy Shubh Avsar’ did not take off at all. The issue was the timing and the high price. Market rejected it outright. Post that mess, the sales tapered as the next 2 months after Diwali went in settling the returns from retailers and distributors. The distributors working capital got jammed as they paid to the company for the stocks but the retailers deferred or refused the payment due to unsold inventory. Result was total loss of primary and secondary sales. The salesmen at the front end were under extreme pressure from the retailers and distributors for returns while the management wanted to push stocks to the distributors and retailers. They got sandwiched in between and morale was at an all time low. The incentives dried up due to the prevailing situation with some of them resigning fearing termination due to non-performance. You have been tasked to recover the situation immediately by the Regional Manager.",
+    description: "the company has had a bad quarter. The gift pack ‘Galaxy Shubh Avsar’ did not take off at all. The issue was the timing and the high price. Market rejected it outright. Post that mess, the sales tapered as the next 2 months after Diwali went in settling the returns from retailers and distributors. The distributors working capital got jammed as they paid to the company for the stocks but the retailers deferred or refused the payment due to unsold inventory. Result was total loss of primary and secondary sales. The salesmen at the front end were under extreme pressure from the retailers and distributors for returns while the management wanted to push stocks to the distributors and retailers. They got sandwiched in between and morale was at an all time low. The incentives dried up due to the prevailing situation with some of them resigning fearing termination due to non-performance. You have been tasked to recover the situation immediately by the Regional Manager.",
     timeLimit: 1800, // 30 minutes
     day: 8,
     options: [

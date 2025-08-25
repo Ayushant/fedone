@@ -74,7 +74,7 @@ export const AdminDashboard: React.FC = () => {
       {
         id: "1",
         user_id: "user1",
-        session_name: "Mars Inc. Simulation",
+        session_name: "Area Manager Simulation",
         start_time: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
         current_decision: 3,
         is_completed: true,
@@ -84,7 +84,7 @@ export const AdminDashboard: React.FC = () => {
       {
         id: "2",
         user_id: "user2",
-        session_name: "Mars Inc. Simulation",
+        session_name: "Area Manager Simulation",
         start_time: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
         current_decision: 2,
         is_completed: false,
@@ -94,7 +94,7 @@ export const AdminDashboard: React.FC = () => {
       {
         id: "3",
         user_id: "user3",
-        session_name: "Mars Inc. Simulation",
+        session_name: "Area Manager Simulation",
         start_time: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
         current_decision: 3,
         is_completed: true,
@@ -243,10 +243,10 @@ export const AdminDashboard: React.FC = () => {
         "Appoint 1 or preferably 2 distributors in all the clusters in the quarter.",
         "The distributor appointed by you has invested 1.5 lacs in making the infrastructure required to maintain the quality of chocolates.",
         "The availability gained by you over the last 6 months with rigorous efforts is under threat because of the approaching scorching summer.",
-        "It is Diwali time and Mars Inc has launched its first ever Gift Pack 'Galaxy Shubh Avsar' to compete with Cadbury's Celebrations.",
+        "It is Diwali time and the company has launched its first ever Gift Pack 'Galaxy Shubh Avsar' to compete with Cadbury's Celebrations.",
         "Metro Cash & Carry & Walmart Cash & Carry had taken a lot inventory on outright sales basis at very high discounts.",
-        "Sunshine Pvt Ltd is the biggest distributor for Mars Inc in Delhi NCR and has stopped supplies to Convenios.",
-        "Mars Inc has had a bad quarter. The gift pack 'Galaxy Shubh Avsar' did not take off at all.",
+        "Sunshine Pvt Ltd is the biggest distributor for the company in Delhi NCR and has stopped supplies to Convenios.",
+        "The company has had a bad quarter. The gift pack 'Galaxy Shubh Avsar' did not take off at all.",
       ];
 
       const students = ["John Doe", "Jane Smith", "Mike Johnson", "Sarah Wilson"];
@@ -532,7 +532,7 @@ export const AdminDashboard: React.FC = () => {
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
                 Admin Dashboard
               </h1>
-              <p className="text-gray-600">Mars Inc. Simulation Analytics</p>
+              <p className="text-gray-600">Area Manager Simulation Analytics</p>
             </div>
             <div className="flex items-center gap-4">
               <button

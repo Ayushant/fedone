@@ -84,7 +84,7 @@ export const SimulationComplete: React.FC<SimulationCompleteProps> = ({
             Simulation Complete!
           </h1>
           <p className="text-gray-600">
-            Congratulations on completing the Mars Inc. Area Manager simulation
+            Congratulations on completing the Area Manager simulation
           </p>
         </div>
 
